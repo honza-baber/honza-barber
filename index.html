@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honza Barber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#B52D24;--cream:#F2EBDD;--dark:#111214;--ink:#16171A;--blue:#2B4C7E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--cream);font-family:'Inter',Helvetica,Arial,sans-serif}
+a{color:var(--cream)}a:hover{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.display{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase}
+.stripe{height:10px;background:repeating-linear-gradient(135deg,var(--accent) 0 18px,var(--cream) 18px 36px,var(--blue) 36px 54px)}
+header .wrap{padding-top:28px;padding-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:24px;letter-spacing:.12em}
+.logo span{color:#E4574C}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+nav a{text-decoration:none}
+@media (max-width:700px){nav{display:none}}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E4574C;margin-bottom:20px}
+.hero .wrap{padding-top:56px;padding-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero .txt{flex:1 1 420px;min-width:0}
+h1{margin:0;font-size:clamp(64px,12vw,148px);line-height:.92;letter-spacing:.01em}
+.hero p{margin:28px 0 36px;font-size:20px;line-height:1.55;max-width:520px;color:#D9D1C1}
+.btn{display:inline-block;background:var(--accent);color:var(--cream);text-decoration:none;font-weight:600;font-size:17px;padding:16px 32px;min-height:44px}
+.btn:hover{color:#fff}
+.pole{flex:0 0 auto;width:56px;height:360px;border-radius:28px;border:4px solid var(--cream);background:repeating-linear-gradient(135deg,var(--accent) 0 26px,var(--cream) 26px 52px,var(--blue) 52px 78px)}
+.light{background:var(--cream);color:var(--ink)}
+.light .wrap{padding-top:88px;padding-bottom:88px}
+h2{margin:0;font-size:clamp(40px,6vw,72px);line-height:1}
+.about{display:flex;flex-wrap:wrap;gap:48px}
+.about h2{flex:1 1 280px}
+.about .body{flex:2 1 420px;font-size:20px;line-height:1.65;min-width:0}
+.about p{margin:0 0 24px}.about p:last-child{margin:0}
+#akce .wrap{padding-top:96px;padding-bottom:96px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{padding:48px 40px}
+.card.red{background:var(--accent)}
+.card.line{border:2px solid var(--cream)}
+.big{font-family:'Oswald',Impact,sans-serif;font-weight:700;font-size:clamp(88px,12vw,140px);line-height:.9}
+.big small{font-size:.35em;margin-left:8px}
+.cap{font-family:'Oswald',Impact,sans-serif;font-weight:700;font-size:34px;text-transform:uppercase;margin-top:12px}
+.lead{margin:12px 0 40px;font-size:18px;line-height:1.55;max-width:620px}
+.book{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.cal{flex:1 1 360px;max-width:480px;min-width:0;background:#fff;padding:24px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.calhead .m{font-size:24px;letter-spacing:.04em}
+.nav-btn{width:44px;height:44px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{margin-bottom:6px;text-align:center;font-size:13px;font-weight:600;color:#4A4C52}
+.day{min-height:44px;border:0;font:inherit;font-weight:600;font-size:16px;padding:0;background:#EFE8D8;color:var(--ink);cursor:pointer}
+.day:disabled{background:transparent;color:#8A8678;cursor:default}
+.day.blank{visibility:hidden}
+.day.sel{background:var(--accent);color:var(--cream)}
+.side{flex:1 1 320px;min-width:0}
+.hint{font-size:18px;line-height:1.55;padding:24px;border:2px dashed var(--ink)}
+.dl{font-size:26px;margin-bottom:16px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:28px}
+.slot{min-height:44px;font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.slot.sel{border-color:var(--accent);background:var(--accent);color:var(--cream)}
+.sum{font-size:18px;line-height:1.5;margin-bottom:16px}
+.alt{margin-top:16px;font-size:15px;color:#4A4C52}
+.alt a{color:var(--ink);font-weight:600}
+#kontakt{border-top:1px solid #34363B}
+#kontakt .wrap{padding-top:80px;padding-bottom:64px}
+.quote{margin:0 0 40px;font-family:'Oswald',Impact,sans-serif;font-weight:500;font-size:clamp(28px,4vw,48px);line-height:1.2;text-transform:uppercase;max-width:760px}
+.contacts{display:flex;flex-wrap:wrap;gap:8px 40px;font-size:17px;color:#D9D1C1}
+.contacts a,.contacts span{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.foot{margin-top:56px;font-size:14px;color:#A8A090}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<header>
+<div class="wrap">
+<div class="logo display">Honza <span>Barber</span></div>
+<nav>
+<a href="#o-mne">O mně</a>
+<a href="#akce">Akce</a>
+<a href="#objednani">Objednání</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<div class="txt">
+<div class="kicker">Začínající barber</div>
+<h1 class="display">Čisté<br>fady.<br>Nový<br>začátek.</h1>
+<p>Jmenuju se Honza a každým střihem se posouvám dál. Pojď si sednout do křesla a zažít začátek s námi.</p>
+<a class="btn" href="#akce">Prvních 20 střihů zdarma</a>
+</div>
+<div class="pole" aria-hidden="true"></div>
+</div>
+</section>
+
+<section id="o-mne" class="light">
+<div class="wrap about">
+<h2 class="display">Něco<br>o mně</h2>
+<div class="body">
+<p>Jmenuju se Honza a s barberstvím teprve začínám. Učím se, zkouším nové věci a postupně získávám zkušenosti.</p>
+<p>Baví mě hlavně fade a moderní střihy. Chci se každým střihem zlepšovat a posouvat dál.</p>
+</div>
+</div>
+</section>
+
+<section id="akce">
+<div class="wrap">
+<div class="kicker" style="margin-bottom:16px">Akce na začátek</div>
+<div class="cards">
+<div class="card red">
+<div class="big">20</div>
+<div class="cap">Prvních 20 střihů<br>úplně zdarma</div>
+</div>
+<div class="card line">
+<div class="big">100<small>Kč</small></div>
+<div class="cap">Každý další střih<br>jen za 100 Kč</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="objednani" class="light">
+<div class="wrap">
+<h2 class="display">Objednání</h2>
+<p class="lead">Vyber si den a čas přímo v kalendáři. Uvidíš jen volné termíny a hned dostaneš potvrzení.</p>
+<a class="btn" href="https://honza-barber.reenio.cz/cs/" target="_blank" rel="noopener">Objednat se online</a>
+<div class="alt" style="margin-top:20px">Nebo zavolej na <a href="tel:+420721651508">721 651 508</a>.</div>
+</div>
+</section>
+
+<section id="kontakt">
+<div class="wrap">
+<p class="quote">Každý nějak začíná a já právě začínám svou barber cestu.</p>
+<div class="contacts">
+<a href="tel:+420721651508">Tel.: 721 651 508</a>
+<a href="https://www.instagram.com/barber_honzq/">Instagram: @barber_honzq</a>
+<span>Seč</span>
+</div>
+<div class="foot">Honza Barber</div>
+</div>
+</section>
+
+</body>
+</html>
